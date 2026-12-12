@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import SocialLinks from './SocialLinks.astro';
+import profilePhoto from '../assets/profile-photo.webp';
+---
+
+<section class="profile">
+  <div class="profile__media">
+    <Image
+      src={profilePhoto}
+      alt="Viktor Mikeska"
+      class="profile__photo"
+      width={400}
+      height={400}
+      quality={90}
+      format="webp"
+      fit="cover"
+      loading="eager"
+    />
+  </div>
+
+  <div class="profile__content">
+    <h1 class="profile__name">Viktor Mikeska</h1>
+    <SocialLinks />
+  </div>
+</section>
+
+<style>
+  .profile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: clamp(2.25rem, 5vw, 3rem);
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .profile__photo {
+    width: clamp(160px, 18vw, 220px);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 3px solid var(--color-accent);
+    box-shadow: 0 0 0 8px var(--color-accent-soft), 0 20px 60px -20px var(--color-accent-glow);
+  }
+
+  .profile__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .profile__name {
+    font-size: clamp(2.5rem, 1.8rem + 3.2vw, 4.5rem);
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+    padding-right: 0.08em; /* italic overhang */
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  /* Soft overlay in the page colour: calms the particles behind the content. */
+  .profile::before {
+    content: '';
+    position: absolute;
+    inset: -3rem -4rem;
+    z-index: -1;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-bg) 85%, transparent) 40%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  @media (max-width: 720px) {
+    .profile__name {
+      font-size: 9.5vw;
+      white-space: nowrap;
+    }
+
+    .profile__photo {
+      width: min(34vw, 180px);
+    }
+  }
+</style>

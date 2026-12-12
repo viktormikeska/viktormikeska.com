@@ -1,0 +1,87 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import { socials } from '../data/socials';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const iconFor: Record<string, IconName> = {
+  email: 'email',
+  linkedin: 'linkedin',
+  x: 'x',
+  github: 'github',
+  youtube: 'youtube',
+  telegram: 'telegram',
+};
+---
+
+<ul class:list={['social-links', className]}>
+  {
+    socials.map((social) => (
+      <li>
+        <a
+          href={social.href}
+          data-encoded={social.encoded}
+          aria-label={social.label}
+          target={social.encoded ? undefined : '_blank'}
+          rel={social.encoded ? undefined : 'noopener noreferrer'}
+        >
+          <Icon name={iconFor[social.id] ?? 'email'} />
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a[data-encoded]').forEach((link) => {
+    link.href = atob(link.dataset.encoded!);
+  });
+</script>
+
+<style>
+  .social-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.3rem, 1.6vw, 0.75rem);
+    /* Never wider than the column, which is sized by the name above. */
+    width: 0;
+    min-width: 100%;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+
+  .social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(28px, 7.8vw, 42px);
+    height: clamp(28px, 7.8vw, 42px);
+    flex: none;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    backdrop-filter: blur(8px);
+    border-radius: 999px;
+    color: var(--color-text);
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .social-links a:hover {
+    color: var(--color-text);
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    transform: translateY(-3px);
+  }
+
+  .social-links :global(svg) {
+    width: clamp(14px, 3.9vw, 20px);
+    height: clamp(14px, 3.9vw, 20px);
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import Particles from '../components/Particles.astro';
+
+const title = 'Viktor Mikeska';
+const description = 'Personal website of Viktor Mikeska.';
+const url = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og-image.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={title} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Viktor Mikeska" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <Particles />
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

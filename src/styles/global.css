@@ -1,0 +1,93 @@
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght-italic.css';
+
+:root {
+  color-scheme: dark;
+  --color-bg: #0b0b0c;
+  --color-surface: rgba(255, 255, 255, 0.1);
+  --color-border: rgba(255, 255, 255, 0.22);
+  --color-text: #f2f2f3;
+  --color-text-secondary: #a1a1a6;
+  --color-accent: #a8a8ae;
+  --color-accent-soft: rgba(255, 255, 255, 0.08);
+  --color-accent-glow: rgba(255, 255, 255, 0.22);
+  --particle-rgb: 190, 190, 196;
+  --glow-a: rgba(255, 255, 255, 0.07);
+  --glow-b: rgba(255, 255, 255, 0.04);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+body {
+  min-height: 100svh;
+  background:
+    radial-gradient(60% 50% at 20% 0%, var(--glow-a), transparent 70%),
+    radial-gradient(50% 45% at 90% 100%, var(--glow-b), transparent 70%),
+    var(--color-bg);
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+main {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 4.5rem 1.5rem;
+  /* The soft overlay behind the content may overhang; never let it add scroll. */
+  overflow: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
